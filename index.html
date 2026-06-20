@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="icon.png">
+    <title>Home - Woodard Creations</title>
+</head>
+
+<body style=" margin: 0; padding: 0" id="top">
+    <div class="nav_bar">
+        <div class="nav_link">
+            <img src="img/nav_home.png" style="height: 27px">
+            <a href="index.html" class="nav_active">Home</a>
+            <a href="about.html">About</a>
+            <a href="portfolio.html">Portfolio</a>
+        </div>
+        <div class="nav_info">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <img src="img/nav_email.png" id="emailBtn" style="height: 30px;">
+            <span id="email" class="email" onclick="copyEmail()">Woodardcreations@Outlook.com</span>
+            <span id="copiedMessage">Copied!</span>
+        </div>
+    </div>
+    <div class="dropdown" id="dropdownMenu">
+        <a href="index.html" style="font-weight: bold;">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+    </div>
+    <div class="banner"><div class="banner_image"></div></div>
+
+    <br><br>
+
+    <footer class="footer">
+        <div class="footer_content">
+            <div class="footer_left">
+                <p>Woodard Creations</p>
+                <p>© 2026 All rights reserved</p>
+                <p>CCB 208294</p>
+            </div>
+            <div class="footer_right">
+                <a href="#top">Back to top</a>
+            </div>
+        </div>
+    </footer>
+</body>
+<script src="main.js" defer></script>
+</html>
