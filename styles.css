@@ -598,8 +598,7 @@ html {
         opacity: 1;
     }
 
-    .about_ltext {
-        transform: none;
-        opacity: 1;
+    .about_ltext, .about_lbold {
+        transform: translateX(-50px);
     }
 }
