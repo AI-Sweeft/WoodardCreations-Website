@@ -600,9 +600,30 @@ html {
 
     .about_ltext, .about_lbold {
         transform: translateX(-250px);
+        padding: 0 5vw;
+        text-align: center;
     }
 
     .about_rtext, .about_rbold {
         transform: translateX(250px);
+        padding: 0 5vw;
+        text-align: center;
+        margin: auto;
     }
+
+    .about_limage, .about_rimage {
+        padding: 0;
+        margin: auto;
+        text-align: center;
+    }
+
+    .about_rimage p, .about_limage p {
+        text-align: center;
+        padding-bottom: 10vw;
+    }
+
+    .about_rimage, .about_rbold {
+      padding: 4vw;
+    }
+
 }
