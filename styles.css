@@ -597,4 +597,9 @@ html {
     #copiedMessage.show {
         opacity: 1;
     }
+
+    .about_ltext {
+        transform: none;
+        opacity: 1;
+    }
 }
