@@ -294,7 +294,7 @@
 }
 
 .about_rimage {
-    padding: 0 15vw 8vw 0;
+    padding: 0 15vw 8vw 13vw;
     transform: translateX(300px);
     opacity: 0;
     transition: 1s ease-in-out 0.2s;
@@ -599,6 +599,10 @@ html {
     }
 
     .about_ltext, .about_lbold {
-        transform: translateX(-50px);
+        transform: translateX(-250px);
+    }
+
+    .about_rtext, .about_rbold {
+        transform: translateX(250px);
     }
 }
