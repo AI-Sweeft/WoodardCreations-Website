@@ -107,3 +107,35 @@ const themeObserver = new IntersectionObserver((entries) => {
 });
 
 sections.forEach(sec => themeObserver.observe(sec));
+
+//-Image Slider--------------------------------------------------
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+function updateSlider() {
+
+    slides.forEach(slide => {
+        slide.classList.remove("active", "prev", "next");
+    });
+
+    slides[current].classList.add("active");
+
+    slides[(current - 1 + slides.length) % slides.length]
+        .classList.add("prev");
+
+    slides[(current + 1) % slides.length]
+        .classList.add("next");
+}
+
+document.querySelector(".slider_next").addEventListener("click", () => {
+    current = (current + 1) % slides.length;
+    updateSlider();
+});
+
+document.querySelector(".slider_prev").addEventListener("click", () => {
+    current = (current - 1 + slides.length) % slides.length;
+    updateSlider();
+});
+
+updateSlider();

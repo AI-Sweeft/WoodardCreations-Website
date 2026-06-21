@@ -448,6 +448,12 @@
     background: white;
     padding: 8px;
     top: 0;
+    transition: 0.3s ease;
+
+}
+
+.port_img:hover {
+    cursor: pointer;
 }
 
 .kitchen {
@@ -492,12 +498,121 @@
     width: clamp(150px, 23vw, 230px);
 }
 
+.kitchen:hover {
+    transform: rotate(-4deg) scale(1.05);
+}
+
+.fireplace:hover {
+    transform: rotate(4deg) scale(1.05);
+}
+
+.deck:hover {
+    transform: rotate(2deg) scale(1.05);
+}
+
+.bathroom:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+.woodwork:hover {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.cabinet:hover {
+    transform: rotate(2deg) scale(1.05);
+}
+
+/*-Image Slider----------------------------------------------*/
 .port_bathroom img{
     height: 20vw;
-    margin: 0 5vw 0 5vw;
-    box-shadow: 5px 5px 10px rgb(64, 64, 64);
     border-radius: 10px;
 }
+
+.img_slider {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    height: clamp(350px, 25vw, 1000px);
+    padding-bottom: 3vw;
+}
+
+.img_slider_track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    height: auto;
+    object-fit: cover;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: 0.6s ease;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.50);
+    background-color: white;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 3;
+    left: 50%;
+    width: 70%;
+    height: 100%;
+}
+
+.slide.prev {
+    top: 50%;
+    left: 15%;
+    width: 20%;
+    opacity: .25;
+    z-index: 2;
+    transform: translate(-50%, -50%) scale(.85);
+    box-shadow: none;
+}
+
+.slide.next {
+    top: 50%;
+    left: 85%;
+    width: 20%;
+    opacity: .25;
+    z-index: 2;
+    transform: translate(-50%, -50%) scale(.85);
+    box-shadow: none;
+}
+
+.slider_btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0);
+    border: none;
+    width: 50px;
+    height: 50px;
+    font-size: 30px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.slider_prev {
+    left: 4vw;
+    padding-bottom: 3vw;
+}
+
+.slider_next {
+    right: 4vw;
+    padding-bottom: 3vw;
+}
+
 
 /*-Random----------------------------------------------------*/
 body {
@@ -625,5 +740,4 @@ html {
     .about_rimage, .about_rbold {
       padding: 4vw;
     }
-
 }
