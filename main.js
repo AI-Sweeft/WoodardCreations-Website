@@ -109,33 +109,41 @@ const themeObserver = new IntersectionObserver((entries) => {
 sections.forEach(sec => themeObserver.observe(sec));
 
 //-Image Slider--------------------------------------------------
-const slides = document.querySelectorAll(".slide");
+document.querySelectorAll(".img_slider").forEach(slider => {
 
-let current = 0;
+    const slides = slider.querySelectorAll(".slide");
+    const prev = slider.querySelector(".slider_prev");
+    const next = slider.querySelector(".slider_next");
 
-function updateSlider() {
+    let current = 0;
 
-    slides.forEach(slide => {
-        slide.classList.remove("active", "prev", "next");
+    function updateSlider() {
+
+        slides.forEach(slide => {
+            slide.classList.remove("active", "prev", "next");
+        });
+
+        slides[current].classList.add("active");
+
+        slides[(current - 1 + slides.length) % slides.length]
+            .classList.add("prev");
+
+        slides[(current + 1) % slides.length]
+            .classList.add("next");
+    }
+
+    next.addEventListener("click", () => {
+        current = (current + 1) % slides.length;
+        updateSlider();
     });
 
-    slides[current].classList.add("active");
+    prev.addEventListener("click", () => {
+        current = (current - 1 + slides.length) % slides.length;
+        updateSlider();
+    });
 
-    slides[(current - 1 + slides.length) % slides.length]
-        .classList.add("prev");
-
-    slides[(current + 1) % slides.length]
-        .classList.add("next");
-}
-
-document.querySelector(".slider_next").addEventListener("click", () => {
-    current = (current + 1) % slides.length;
     updateSlider();
-});
 
-document.querySelector(".slider_prev").addEventListener("click", () => {
-    current = (current - 1 + slides.length) % slides.length;
-    updateSlider();
 });
 
 updateSlider();
